@@ -9,6 +9,8 @@ public class SubtitleTrigger : MonoBehaviour
     public AudioClip clip;
     public float duration = 10f;
     public bool triggerOnce = true;
+    public int triggerOnCount = 1;
+    private int enterCount = 0;
 
     AudioSource audioSource;
     bool used;
@@ -26,8 +28,11 @@ public class SubtitleTrigger : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         if (triggerOnce && used) return;
-        used = true;
+        
+        enterCount++;
+        if (enterCount < triggerOnCount) return;
 
+        used = true;
         if (routine != null) StopCoroutine(routine);
         routine = StartCoroutine(Show());
     }
