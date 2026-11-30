@@ -5,6 +5,7 @@ public static class EventManager
     public static event UnityAction VictoryEvent;
     public static event UnityAction GameOverEvent;
     public static event UnityAction<string> LoadSceneEvent;
+    public static event UnityAction PersonKilledEvent;
 
     public static void TriggerVictoryEvent()
     {
@@ -24,5 +25,10 @@ public static class EventManager
     public static void RestartMainScene()
     {
         TriggerLoadSceneEvent("MainScene");
+    }
+
+    public static void TriggerPersonKilledEvent()
+    {
+        PersonKilledEvent?.Invoke();
     }
 }
