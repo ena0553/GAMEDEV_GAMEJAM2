@@ -38,7 +38,7 @@ public class AudioManager : MonoBehaviour
         }
 
         gpsVoiceSource.clip = clip;
-        gpsVoiceSource.Play();
+        gpsVoiceSource.PlayOneShot(clip, 0.85f);
     }
 
     public void PlaySfx(AudioClip clip, float volumeScale = 1f)

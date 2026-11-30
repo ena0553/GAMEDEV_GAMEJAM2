@@ -35,7 +35,7 @@ public class SceneSwitcher : MonoBehaviour
         EventManager.LoadSceneEvent -= SwitchToLevel;
     }
 
-    private void SwitchToLevel(string targetScene)
+    public void SwitchToLevel(string targetScene)
     {
         SceneController.instance.LoadLevel(targetScene);
     }
