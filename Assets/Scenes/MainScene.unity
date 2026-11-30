@@ -462322,6 +462322,14 @@ PrefabInstance:
       propertyPath: m_AngularDamping
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5472380102317167298, guid: 9ab304cb04794b147befdd6dc1c97514, type: 3}
+      propertyPath: chancePerInterval
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5472380102317167298, guid: 9ab304cb04794b147befdd6dc1c97514, type: 3}
+      propertyPath: intervalLengthInSeconds
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5751045599545675489, guid: 9ab304cb04794b147befdd6dc1c97514, type: 3}
       propertyPath: maxSpeed
       value: 20
