@@ -65,8 +65,8 @@ public class SceneController : MonoBehaviour
     {
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.f1Key.wasPressedThisFrame) LoadLevel("Maze");
-            if (Keyboard.current.f2Key.wasPressedThisFrame) LoadLevel("Lobby");
+            if (Keyboard.current.f1Key.wasPressedThisFrame) LoadLevel("StartScreen");
+            if (Keyboard.current.f2Key.wasPressedThisFrame) LoadLevel("MainScene");
         }
     }
 
