@@ -50,7 +50,6 @@ public class WalkingPerson : MonoBehaviour
 
         if (transform.position == currentDestination.position)
         {
-            print("Reached");
             currentDestinationIndex += 1;
             currentDestinationIndex %= pointsToMoveTo.Count;
             currentDestination = pointsToMoveTo[currentDestinationIndex];
