@@ -18,6 +18,14 @@ public class CarMovement : MonoBehaviour
     private float moveInput;
     private float turnInput;
 
+    // for grass detection
+    [SerializeField] private Transform grassParent;
+    [SerializeField] private string grassTag = "Grass";
+    [SerializeField] private AudioClip grassClip;
+    [SerializeField] private bool replayWhenReEnteringGrass = true;
+    private bool wasOnGrass;
+    private bool playedOnce;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -32,21 +40,23 @@ public class CarMovement : MonoBehaviour
         // get inputs in Update() to make it more responsive
         moveInput = Input.GetAxis("Vertical");
         turnInput = Input.GetAxis("Horizontal");
-
-        // print($"linear velocity: {rb.linearVelocity.sqrMagnitude}, angular velocity: {rb.angularVelocity.sqrMagnitude}");
     }
 
     void FixedUpdate()
     {
-        if (!IsGrounded()) // only move if the car is grounded
+        if (!IsGrounded(out RaycastHit hit)) // only move if the car is grounded
+        {
+            wasOnGrass = false;
             return;
+        }
 
+        CheckGrassSurface(hit);
         Move();
         Steer();
         ApplyLateralFriction();
     }
 
-    private bool IsGrounded()
+    private bool IsGrounded(out RaycastHit hit)
     {
         Vector3 origin = carCollider.bounds.center;
         float rayLength = carCollider.bounds.extents.y + groundCheckDistance;
@@ -54,10 +64,55 @@ public class CarMovement : MonoBehaviour
         return Physics.Raycast(
             origin,
             Vector3.down,
+            out hit,
             rayLength,
             groundLayers,
             QueryTriggerInteraction.Ignore
         );
+    }
+
+    private void CheckGrassSurface(RaycastHit groundHit)
+    {
+        bool isOnGrass = IsGrassSurface(groundHit.collider);
+
+        if (isOnGrass && !wasOnGrass)
+        {
+            if (grassClip != null && (replayWhenReEnteringGrass || !playedOnce))
+            {
+                PlayGrassAudio(grassClip);
+                playedOnce = true;
+            }
+        }
+
+        wasOnGrass = isOnGrass;
+    }
+
+    private bool IsGrassSurface(Collider hitCollider)
+    {
+        if (hitCollider == null)
+            return false;
+
+        if (grassParent != null && hitCollider.transform.IsChildOf(grassParent))
+            return true;
+
+        Transform current = hitCollider.transform;
+        while (current != null)
+        {
+            if (!string.IsNullOrEmpty(grassTag) && current.CompareTag(grassTag))
+                return true;
+
+            current = current.parent;
+        }
+
+        return false;
+    }
+
+    private void PlayGrassAudio(AudioClip clip)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySfx(clip);
+        }
     }
 
     private void Move()
@@ -80,7 +135,6 @@ public class CarMovement : MonoBehaviour
     {
         float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
         float speedMagnitude = Mathf.Abs(forwardSpeed);
-        // print(speedMagnitude);
 
         if (speedMagnitude == 0f)
         {
