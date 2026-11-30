@@ -173,7 +173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5697769531062794407, guid: d9fc5d8bd4d45244294a5face9746d37, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5697769531062794407, guid: d9fc5d8bd4d45244294a5face9746d37, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
