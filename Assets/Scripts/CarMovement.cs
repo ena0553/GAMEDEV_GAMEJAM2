@@ -40,6 +40,11 @@ public class CarMovement : MonoBehaviour
         // get inputs in Update() to make it more responsive
         moveInput = Input.GetAxis("Vertical");
         turnInput = Input.GetAxis("Horizontal");
+
+        if (transform.position.y < -2)
+        {
+            EventManager.RestartMainScene();
+        }
     }
 
     void FixedUpdate()
