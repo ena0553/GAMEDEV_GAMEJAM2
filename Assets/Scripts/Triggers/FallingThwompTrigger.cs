@@ -2,11 +2,20 @@ using UnityEngine;
 
 public class ThwompFallingTrigger : MonoBehaviour
 {
+
+    private bool triggered = false;
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (!triggered && collision.gameObject.CompareTag("Player"))
         {
-            EventManager.RestartMainScene();
+            triggered = true;
+            Invoke(nameof(Restart), 3f);
+            
         }
+    }
+
+    private void Restart()
+    {
+        EventManager.RestartMainScene();
     }
 }
